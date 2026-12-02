@@ -3,8 +3,8 @@ name: Zenus API Tests
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+  # pull_request:
+  #   branches: [main]
 
 jobs:
   test:
