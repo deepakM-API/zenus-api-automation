@@ -12,7 +12,7 @@ export const test = base.extend({
           grant_type: 'client_credentials',
           client_id: process.env.CLIENT_ID,
           client_secret: process.env.CLIENT_SECRET,
-          scope: process.env.SCOPE,
+          scope: process.env.SCOPE, 
         },
       }
     );
