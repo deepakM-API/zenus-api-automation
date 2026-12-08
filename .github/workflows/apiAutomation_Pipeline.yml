@@ -1,14 +1,14 @@
-name: Zenus API Tests
+
+name: Playwright Tests
 
 on:
   push:
     branches: [main]
-  # pull_request:
-  #   branches: [main]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -20,10 +20,11 @@ jobs:
 
       - run: npx playwright install --with-deps
 
-      - run: npx playwright test
+      - name: Run Playwright tests
+        run: npx playwright test
         env:
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
-          GRANT_TYPE: ${{ secrets.GRANT_TYPE}}
+          GRANT_TYPE: ${{ secrets.GRANT_TYPE }}
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           SCOPE: ${{ secrets.SCOPE }}
 
