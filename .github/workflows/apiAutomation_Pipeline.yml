@@ -21,8 +21,7 @@ jobs:
       - run: npx playwright install --with-deps
 
       - run: npx playwright test
-
-      - env:
+        env:
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
           GRANT_TYPE: ${{ secrets.GRANT_TYPE}}
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
