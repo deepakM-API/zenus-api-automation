@@ -4,6 +4,13 @@ import { ApiClient } from '../utils/apiClient.js';
 export const test = base.extend({
   token: [async ({ playwright }, use) => {
     const ctx = await playwright.request.newContext();
+
+    console.log('Checking environment variables...');
+    console.log('CLIENT_ID exists:', !!process.env.CLIENT_ID);
+    console.log('GRANT_TYPE exists', !!process.env.GRANT_TYPE);
+    console.log('CLIENT_SECRET exists:', !!process.env.CLIENT_SECRET);
+    console.log('SCOPE exists:', !!process.env.SCOPE);
+
     const res = await ctx.post(
       // `https://login.microsoftonline.com/${process.env.TENANT_ID}/oauth2/v2.0/token`,
       `https://api.dev.zenus.io/login/oauth2/v2.0/token`,
