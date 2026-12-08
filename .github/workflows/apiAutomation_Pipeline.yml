@@ -28,3 +28,8 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
+        env:
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          GRANT_TYPE: ${{ secrets.GRANT_TYPE}}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          SCOPE: ${{ secrets.SCOPE }}
