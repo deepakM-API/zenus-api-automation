@@ -12,13 +12,14 @@ export const test = base.extend({
           grant_type: 'client_credentials',
           client_id: process.env.CLIENT_ID,
           client_secret: process.env.CLIENT_SECRET,
-          scope: process.env.SCOPE, 
+          scope: process.env.SCOPE,
         },
       }
     );
     expect(res.status(), 'token request should succeed').toBe(200);
     const { access_token } = await res.json();
     await use(access_token);
+    // console.log("generated token: ", access_token);
     await ctx.dispose();
   }, { scope: 'worker' }],
 

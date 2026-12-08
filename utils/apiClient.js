@@ -1,7 +1,9 @@
 export class ApiClient {
     constructor(request, token) {
         this.request = request;
-        this.headers = { Authorization: `Bearer ${token}` };
+        this.headers = {
+            Authorization: `Bearer ${token}`
+        };
     }
     get(path) {
         return this.request.get(path, { headers: this.headers });
