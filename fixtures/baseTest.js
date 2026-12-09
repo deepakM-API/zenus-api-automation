@@ -3,7 +3,9 @@ import { ApiClient } from '../utils/apiClient.js';
 
 export const test = base.extend({
   token: [async ({ playwright }, use) => {
-    const ctx = await playwright.request.newContext();
+    const ctx = await playwright.request.newContext({
+      baseURL: process.env.BASE_URL,
+    });
 
     console.log('Checking environment variables...');
     console.log('CLIENT_ID exists:', !!process.env.CLIENT_ID);
