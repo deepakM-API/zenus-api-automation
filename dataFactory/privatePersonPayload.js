@@ -1,15 +1,24 @@
+const random = Math.random().toString(36).substring(2);
+export const givenName = "karun" + random;
+
+const idNumber = Math.floor(1000 + Math.random() * 9000);
+const expectedIdNumber = idNumber;
+
+const taxNumber = Math.floor(1000 + Math.random() * 9000);
+const taxxNumber = "890-86-" + taxNumber;
+
 export const privatePersonRequestPayload = {
-"sex": "M",
+    "sex": "M",
     "pep": true,
-    "givenName": "Sanjay",
+    "givenName": `${givenName}`,
     "middleName": "abc",
     "surname": "mtdtinptzm",
     "birthDate": "1992-01-10T11:30:00",
-    "identificationNumbers": [ 
+    "identificationNumbers": [
         {
             "idCountryCode": "CO",
             "idTypeCode": "ID_CARD",
-            "idNumber": "N00002584",
+            "idNumber": `${expectedIdNumber}`,
             "primary": true,
             "issuingDate": "2026-02-19T09:30:00",
             "expiryDate": "2027-05-20T10:30:00"
@@ -29,7 +38,7 @@ export const privatePersonRequestPayload = {
     ],
     "taxNumbers": [
         {
-            "taxNumber": "890-23-9210",
+            "taxNumber": `${taxxNumber}`,
             "taxNumberTypeCode": "SSN",
             "taxCountryCode": "US",
             "primary": true
