@@ -9,7 +9,7 @@ export class ApiClient {
             Authorization: `Bearer ${token}`,
             'x-request-id': requestId,
         }
-          
+
     }
 
     get(path) {
@@ -20,6 +20,9 @@ export class ApiClient {
     }
     put(path, data) {
         return this.request.put(path, { data, headers: this.headers });
+    }
+    patch(path, data) {
+        return this.request.patch(path, { data, headers: this.headers });
     }
     remove(path) {
         return this.request.delete(path, { headers: this.headers });
