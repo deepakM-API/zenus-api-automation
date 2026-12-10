@@ -46,7 +46,7 @@ test.describe('Regression Run', () => {
     test('Test Update person personal data', {
         annotation: {
             type: 'issue',
-            description: 'Dev side issue: /api/v1/persons/${personId}/personal (ticket: 123)',
+            description: 'Issue from dev team:: /api/v1/persons/${personId}/personal (ticket: 123)',
         },
     }, async ({ client }) => {
         test.fixme(true, 'endpoint is failing from dev side');
