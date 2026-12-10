@@ -56,5 +56,12 @@ test.describe('Regression Run', () => {
         // console.log(JSON.stringify(data, null, 2));
         expect(response.status()).toBe(200);
     });
+
+    test('Test Search persons endpoint', async ({ client }) => {
+        const response = await client.get(`/api/v1/persons/search?pageNumber=1&pageSize=10&personId=${personId}`);
+        const data = await response.json()
+        console.log(JSON.stringify(data, null, 2));
+        expect(response.status()).toBe(200);
+    });
 });
 
