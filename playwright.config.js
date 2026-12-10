@@ -7,7 +7,7 @@ export default defineConfig({
     retries: process.env.CI ? 0 : 0,
     reporter: [['list'], ['html', { open: 'never' }]],
     use: {
-        baseURL: process.env.BASE_URL,
+        baseURL: process.env.BASE_URL || '[https://api.dev.zenus.io](https://api.dev.zenus.io)',
         extraHTTPHeaders: { Accept: 'application/json' },
     },
 });

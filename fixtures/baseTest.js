@@ -33,5 +33,4 @@ export const test = base.extend({
     await use(new ApiClient(request, token));
   },
 });
-
 export { expect };
