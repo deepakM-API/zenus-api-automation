@@ -1,5 +1,6 @@
 import { test, expect } from '../fixtures/baseTest.js';
 import { privatePersonRequestPayload, givenName } from '../dataFactory/privatePersonPayload.js';
+import { updatePersonPersonlDetails } from '../dataFactory/updatePersonPersonalData.js';
 
 let personId;
 let address;
@@ -41,5 +42,21 @@ test.describe('Regression Run', () => {
         console.log('Received address is: ', address);
         expect(data.data[0].addressId).toContain(address);
     });
+
+    test('Test Update person personal data', {
+        annotation: {
+            type: 'issue',
+            description: 'Dev side issue: /api/v1/persons/${personId}/personal (ticket: 123)',
+        },
+    }, async ({ client }) => {
+        test.fixme(true, 'endpoint is failing from dev side');
+        console.log('received person Id for updation is: ', personId);
+        const response = await client.put(`/api/v1/persons/${personId}/personal`, updatePersonPersonlDetails);
+        // const data = await response.json();
+        // console.log(JSON.stringify(data, null, 2));
+        expect(response.status()).toBe(200);
+    });
+
+
 });
 
