@@ -48,8 +48,8 @@ test.describe('Regression Run', () => {
         test.fixme(true, 'endpoint is failing from dev side');
         console.log('received person Id for updation is: ', personId);
         const response = await client.put(`/api/v1/persons/${personId}/personal`, updatePersonPersonlDetails);
-        // const data = await response.json();
-        // console.log(JSON.stringify(data, null, 2));
+        const data = await response.json();
+        console.log(JSON.stringify(data, null, 2));
         expect(response.status()).toBe(200);
     });
 
