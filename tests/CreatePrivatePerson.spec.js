@@ -1,13 +1,12 @@
 import { test, expect } from '../fixtures/baseTest.js';
 import { privatePersonRequestPayload } from '../dataFactory/privatePersonPayload.js';
-import { updatePersonPersonlDetails } from '../dataFactory/updatePersonPersonalData.js';
+import { savePerson } from '../utils/personStore.js';
 
 let personId;
 let address;
 let createPersonPayload = null;
 
-test.describe('Regression Run', () => {
-
+test.describe('Create Private Person Endpoints', () => {
     test('Test Create private Person endpoint', async ({ client }) => {
         createPersonPayload = privatePersonRequestPayload();
         const response = await client.post('/api/zv1/persons/private', createPersonPayload);
@@ -18,7 +17,6 @@ test.describe('Regression Run', () => {
         personId = createdPrivatePersonResponse.data.personId;
         console.log('Person Id: ', personId);
         // expect(response.data.statusCode).toContain('PENDING');
-
         // address = createdPrivatePersonResponse.data.addresses[0].addressId
     });
 
@@ -31,7 +29,7 @@ test.describe('Regression Run', () => {
         expect(response.status()).toBe(400);
     });
 
-    test('Test Find person by ID endpoint', async ({ client }) => {
+     test('Test Find person by ID endpoint', async ({ client }) => {
         const response = await client.get(`/api/v3/persons/${personId}`);
         const data = await response.json();
         expect(response.status()).toBe(200);
@@ -82,4 +80,5 @@ test.describe('Regression Run', () => {
         const data = await res.json();
         expect(res.status()).toBe(200);
     });
+
 });
