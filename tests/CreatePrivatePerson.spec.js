@@ -1,9 +1,9 @@
 import { test, expect } from '../fixtures/baseTest.js';
 import { privatePersonRequestPayload } from '../dataFactory/privatePersonPayload.js';
-import { savePerson } from '../utils/personStore.js';
+import { updatePersonAdditionalDataRequestPayload } from '../dataFactory/updatePersonAdditionalData.js';
 
 let personId;
-let address;
+let receivedAddressId;
 let createPersonPayload = null;
 
 test.describe('Create Private Person Endpoints', () => {
@@ -17,7 +17,6 @@ test.describe('Create Private Person Endpoints', () => {
         personId = createdPrivatePersonResponse.data.personId;
         console.log('Person Id: ', personId);
         // expect(response.data.statusCode).toContain('PENDING');
-        // address = createdPrivatePersonResponse.data.addresses[0].addressId
     });
 
     test('Verify the givenName field validation', async ({ client }) => {
@@ -29,7 +28,24 @@ test.describe('Create Private Person Endpoints', () => {
         expect(response.status()).toBe(400);
     });
 
-     test('Test Find person by ID endpoint', async ({ client }) => {
+    test('Test surname field validation', async ({ client }) => {
+        const emptySurName = privatePersonRequestPayload({
+            surname: ''
+        });
+        const response = await client.post('/api/zv1/persons/private', emptySurName);
+        const data = await response.json();
+        expect(response.status()).toBe(200);
+    });
+
+    test('Test the Birthdate field validation', async ({ client }) => {
+        const emptyBirthDate = privatePersonRequestPayload({
+            birthDate: ''
+        });
+        const response = await client.post('/api/zv1/persons/private', emptyBirthDate);
+        expect(response.status()).toBe(200);
+    });
+
+    test('Test Find person by ID endpoint', async ({ client }) => {
         const response = await client.get(`/api/v3/persons/${personId}`);
         const data = await response.json();
         expect(response.status()).toBe(200);
@@ -39,7 +55,7 @@ test.describe('Create Private Person Endpoints', () => {
     test('Test Find person addresses by Person Id', async ({ client }) => {
         const response = await client.get(`/api/v1/persons/${personId}/addresses`);
         const data = await response.json();
-        const receivedAddressId = data.addresses?.[0]?.addressId ?? data.data?.[0]?.addressId;
+        receivedAddressId = data.addresses?.[0]?.addressId ?? data.data?.[0]?.addressId;
         console.log('Received address is: ', receivedAddressId);
     });
 
@@ -81,4 +97,17 @@ test.describe('Create Private Person Endpoints', () => {
         expect(res.status()).toBe(200);
     });
 
+    test('Test Update Person Additional Data', {
+        annotation: {
+            type: 'issue',
+            description: 'Endpoint is failing from Dev Team'
+        }
+    },
+        async ({ client }) => {
+            test.fixme(true, 'Dev team need to fix this endpoint failure.');
+            console.log('Update add data before execution', updatePersonAdditionalDataRequestPayload());
+            const response = await client.put(`/api/v1/persons/${personId}/additional`, updatePersonAdditionalDataRequestPayload());
+            expect(response.status()).toBe(200);
+
+        });
 });

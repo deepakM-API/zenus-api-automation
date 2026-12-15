@@ -14,7 +14,7 @@ export const privatePersonRequestPayload = (overrides = {}) => {
         "pep": true,
         "givenName": `${givenName}`,
         "middleName": "abc",
-        "surname": "mtdtinptzm",
+        "surname": "static name exists",
         "birthDate": "1992-01-10T11:30:00",
         "identificationNumbers": [
             {
@@ -56,6 +56,6 @@ export const privatePersonRequestPayload = (overrides = {}) => {
         "pepExplanation": "Yes",
         "usResident": false,
 
-        ...overrides
+        ...overrides,
     };
-}
+};

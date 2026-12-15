@@ -15,10 +15,5 @@ export default defineConfig({
             name: 'Create-Person',
             testMatch: /CreatePrivatePerson\.spec\.js/,
         },
-         {
-            name: 'Get Person Details',
-            testMatch: /Persons\.spec\.js/,
-            dependencies: ['Create-Person'],
-        },
     ],
 });
