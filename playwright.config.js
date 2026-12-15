@@ -10,4 +10,10 @@ export default defineConfig({
         baseURL: process.env.BASE_URL || '[https://api.dev.zenus.io](https://api.dev.zenus.io)',
         extraHTTPHeaders: { Accept: 'application/json' },
     },
+    projects: [
+        {
+            name: 'Create-Person',
+            testMatch: /CreatePrivatePerson\.spec\.js/,
+        },
+    ],
 });
