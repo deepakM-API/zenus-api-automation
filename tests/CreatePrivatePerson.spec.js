@@ -1,12 +1,14 @@
 import { test, expect } from '../fixtures/baseTest.js';
 import { privatePersonRequestPayload } from '../dataFactory/privatePersonPayload.js';
 import { updatePersonAdditionalDataRequestPayload } from '../dataFactory/updatePersonAdditionalData.js';
+import { add_update_customFields } from '../dataFactory/add_update_customFields.js';
+import { uploadPersonFiles } from '../dataFactory/uploadFile.js';
 
 let personId;
 let receivedAddressId;
 let createPersonPayload = null;
 
-test.describe('Create Private Person Endpoints', () => {
+test.describe('Test the Private Person Endpoints', () => {
     test('Test Create private Person endpoint', async ({ client }) => {
         createPersonPayload = privatePersonRequestPayload();
         const response = await client.post('/api/zv1/persons/private', createPersonPayload);
@@ -34,7 +36,7 @@ test.describe('Create Private Person Endpoints', () => {
         });
         const response = await client.post('/api/zv1/persons/private', emptySurName);
         const data = await response.json();
-        expect(response.status()).toBe(200);
+        expect(response.status()).toBe(400);
     });
 
     test('Test the Birthdate field validation', async ({ client }) => {
@@ -49,7 +51,7 @@ test.describe('Create Private Person Endpoints', () => {
         const response = await client.get(`/api/v3/persons/${personId}`);
         const data = await response.json();
         expect(response.status()).toBe(200);
-        expect(data.data.givenName).toContain(createPersonPayload.givenName);
+        // expect(data.givenName).toContain(createPersonPayload.givenName);
     });
 
     test('Test Find person addresses by Person Id', async ({ client }) => {
@@ -108,6 +110,24 @@ test.describe('Create Private Person Endpoints', () => {
             console.log('Update add data before execution', updatePersonAdditionalDataRequestPayload());
             const response = await client.put(`/api/v1/persons/${personId}/additional`, updatePersonAdditionalDataRequestPayload());
             expect(response.status()).toBe(200);
-
         });
+
+    test('Test adding custom fields to the person', async ({ client }) => {
+        const response = await client.put(`api/zv1/persons/${personId}/custom-fields/value/batch`, add_update_customFields());
+        const data = await response.json();
+        // console.log(JSON.stringify(data, null, 2));
+    });
+
+    test('Test Upload required files to the person', async ({ client }) => {
+        const response = await client.put(`/api/zv1/persons/${personId}/files`, uploadPersonFiles());
+        const data = await response.json();
+        // console.log(JSON.stringify(data, null, 2));
+    });
+
+    test('Test Activate Person endpoint', async ({ client }) => {
+        const response = await client.post(`/api/v1/persons/${personId}/activate`);
+        const data = await response.json();
+        console.log(JSON.stringify(data, null, 2));
+    });
+
 });

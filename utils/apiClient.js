@@ -6,25 +6,31 @@ export class ApiClient {
     constructor(request, token) {
         this.request = request;
         this.headers = {
-            Authorization: `Bearer ${token}`,
-            'x-request-id': requestId,
+            Authorization: `Bearer ${token}`
         }
-
     }
 
-    get(path) {
-        return this.request.get(path, { headers: this.headers });
+    buildHeaders(extraHeaders = {}) {
+        return {
+            ...this.headers,
+            'x-request-id': randomUUID(),
+            ...extraHeaders,
+        };
     }
-    post(path, data) {
-        return this.request.post(path, { data, headers: this.headers });
+
+    get(path, extraHeaders = {}) {
+        return this.request.get(path, { headers: this.buildHeaders(extraHeaders = {}) });
     }
-    put(path, data) {
-        return this.request.put(path, { data, headers: this.headers });
+    post(path, data, extraHeaders = {}) {
+        return this.request.post(path, { data, headers: this.buildHeaders(extraHeaders = {}) });
     }
-    patch(path, data) {
-        return this.request.patch(path, { data, headers: this.headers });
+    put(path, data, extraHeaders = {}) {
+        return this.request.put(path, { data, headers: this.buildHeaders(extraHeaders = {}) });
+    }
+    patch(path, data, extraHeaders = {}) {
+        return this.request.patch(path, { data, headers: this.buildHeaders(extraHeaders = {}) });
     }
     remove(path) {
-        return this.request.delete(path, { headers: this.headers });
+        return this.request.delete(path, { headers: this.buildHeaders(extraHeaders = {}) });
     }
 }
