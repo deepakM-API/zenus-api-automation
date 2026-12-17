@@ -127,7 +127,7 @@ test.describe('Test the Private Person Endpoints', () => {
     test('Test Activate Person endpoint', async ({ client }) => {
         const response = await client.post(`/api/v1/persons/${personId}/activate`);
         const data = await response.json();
-        console.log(JSON.stringify(data, null, 2));
+        // console.log(JSON.stringify(data, null, 2));
     });
 
 });
