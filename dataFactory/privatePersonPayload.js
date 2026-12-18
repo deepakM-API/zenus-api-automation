@@ -1,7 +1,18 @@
 export const privatePersonRequestPayload = (overrides = {}) => {
 
     const random = Math.random().toString(36).substring(2);
-    const givenName = "karun" + random;
+    function generateEnglishName(length = 8) {
+        const letters = 'abcdefghijklmnopqrstuvwxyz';
+        let name = letters[Math.floor(Math.random() * letters.length)].toUpperCase();
+
+        for (let i = 1; i < length; i++) {
+            name += letters[Math.floor(Math.random() * letters.length)];
+        }
+        return name;
+    }
+
+    // Example: "Kmqrtvxp"
+    const givenName = generateEnglishName(8);
 
     const idNumber = Math.floor(1000 + Math.random() * 9000);
     const expectedIdNumber = idNumber;
@@ -14,7 +25,7 @@ export const privatePersonRequestPayload = (overrides = {}) => {
         "pep": true,
         "givenName": `${givenName}`,
         "middleName": "abc",
-        "surname": "static name exists",
+        "surname": "M",
         "birthDate": "1992-01-10T11:30:00",
         "identificationNumbers": [
             {
@@ -47,7 +58,7 @@ export const privatePersonRequestPayload = (overrides = {}) => {
             }
         ],
         "nationality": "US",
-        "email": "testuser@yopmail.com",
+        "email": `${givenName}` + "@yopmail.com",
         "phoneCountryCode": "+1",
         "residencyCountryCode": "IN",
         "phoneNumber": "5557890878",

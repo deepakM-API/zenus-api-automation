@@ -7,17 +7,20 @@ import { uploadPersonFiles } from '../dataFactory/uploadFile.js';
 let personId;
 let receivedAddressId;
 let createPersonPayload = null;
+export let createdIdNumberOfPrivatePerson;
 
 test.describe('Test the Private Person Endpoints', () => {
     test('Test Create private Person endpoint', async ({ client }) => {
         createPersonPayload = privatePersonRequestPayload();
         const response = await client.post('/api/zv1/persons/private', createPersonPayload);
         const createdPrivatePersonResponse = await response.json();
-        // console.log(JSON.stringify(createdPrivatePersonResponse, null, 2));
+        console.log(JSON.stringify(createdPrivatePersonResponse, null, 2));
         // expect(privatePersonResponse.data.fullName).toContain(givenName);
 
         personId = createdPrivatePersonResponse.data.personId;
         console.log('Person Id: ', personId);
+        createdIdNumberOfPrivatePerson = createdPrivatePersonResponse.data.identificationNumbers[0].idNumber;
+        console.log('created IdNumber Of Private Person: ', createdIdNumberOfPrivatePerson);
         // expect(response.data.statusCode).toContain('PENDING');
     });
 
@@ -129,5 +132,4 @@ test.describe('Test the Private Person Endpoints', () => {
         const data = await response.json();
         // console.log(JSON.stringify(data, null, 2));
     });
-
 });
