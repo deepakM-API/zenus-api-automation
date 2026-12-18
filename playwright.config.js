@@ -12,8 +12,12 @@ export default defineConfig({
     },
     projects: [
         {
-            name: 'Create-Person',
+            name: 'Create-Private-Person',
             testMatch: /CreatePrivatePerson\.spec\.js/,
         },
+        {
+            name: 'Create-Legal-Person',
+            testMatch: /CreateLegalPerson\.spec\.js/,
+        }
     ],
 });
